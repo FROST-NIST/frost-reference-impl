@@ -1,4 +1,4 @@
-use frost_ed25519 as frost;
+use frost_ed448 as frost;
 
 use frost::keys::{IdentifierList, PublicKeyPackage, SecretShare};
 use frost::Identifier;
@@ -51,10 +51,7 @@ fn check_output_without_secret() {
 fn check_output_with_secret() {
     let mut buf = BufWriter::new(Vec::new());
     let mut rng = thread_rng();
-    let secret: Vec<u8> = vec![
-        123, 28, 51, 211, 245, 41, 29, 133, 222, 102, 72, 51, 190, 177, 173, 70, 159, 127, 182, 2,
-        90, 14, 199, 139, 58, 121, 12, 110, 19, 169, 131, 4,
-    ];
+    let secret: Vec<u8> = vec![87, 215, 184, 0, 196, 66, 228, 53, 179, 120, 9, 129, 203, 108, 234, 31, 65, 146, 181, 134, 52, 140, 72, 56, 29, 51, 221, 174, 217, 32, 236, 2, 153, 210, 18, 121, 188, 244, 106, 219, 99, 37, 185, 12, 127, 232, 138, 40, 1, 96, 155, 155, 145, 107, 71, 1, 0];
     let config = Config {
         min_signers: 2,
         max_signers: 3,
@@ -92,10 +89,7 @@ fn check_output_with_large_num_of_signers() {
 fn check_output_with_secret_with_large_num_of_signers() {
     let mut buf = BufWriter::new(Vec::new());
     let mut rng = thread_rng();
-    let secret: Vec<u8> = vec![
-        123, 28, 51, 211, 245, 41, 29, 133, 222, 102, 72, 51, 190, 177, 173, 70, 159, 127, 182, 2,
-        90, 14, 199, 139, 58, 121, 12, 110, 19, 169, 131, 4,
-    ];
+    let secret: Vec<u8> = vec![87, 215, 184, 0, 196, 66, 228, 53, 179, 120, 9, 129, 203, 108, 234, 31, 65, 146, 181, 134, 52, 140, 72, 56, 29, 51, 221, 174, 217, 32, 236, 2, 153, 210, 18, 121, 188, 244, 106, 219, 99, 37, 185, 12, 127, 232, 138, 40, 1, 96, 155, 155, 145, 107, 71, 1, 0];
     let config = Config {
         min_signers: 10,
         max_signers: 20,

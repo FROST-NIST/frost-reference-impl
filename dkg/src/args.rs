@@ -3,6 +3,6 @@ use clap::Parser;
 #[derive(Parser, Debug, Default)]
 #[command(author, version, about, long_about = None)]
 pub struct Args {
-    #[arg(short = 'C', long, default_value = "ed25519")]
+    #[arg(short = 'C', long, default_value = "ed448")]
     pub ciphersuite: String,
 }

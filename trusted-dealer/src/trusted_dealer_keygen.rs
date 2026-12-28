@@ -52,7 +52,7 @@ pub fn split_secret<C: Ciphersuite, R: RngCore + CryptoRng>(
 #[cfg(test)]
 mod tests {
 
-    use frost_ed25519::keys::IdentifierList;
+    use frost_ed448::keys::IdentifierList;
     use rand::thread_rng;
 
     use crate::{inputs::Config, trusted_dealer_keygen::split_secret};
@@ -63,7 +63,7 @@ mod tests {
         let secret_config = Config {
             min_signers: 2,
             max_signers: 3,
-            secret: b"helloIamaninvalidsecret111111111".to_vec(),
+            secret: b"helloIamaninvalidsecret1111111111111111111111111111111111".to_vec(),
         };
 
         let out = split_secret(&secret_config, IdentifierList::Default, &mut rng);
@@ -75,8 +75,9 @@ mod tests {
     fn return_malformed_signing_key_error_if_secret_is_invalid_type() {
         let mut rng = thread_rng();
         let secret: Vec<u8> = vec![
-            123, 28, 51, 211, 245, 41, 29, 133, 222, 102, 72, 51, 190, 177, 173, 70, 159, 127, 182,
-            2, 90, 14, 199, 139, 58, 121, 12, 110, 19, 169, 131,
+            87, 215, 184, 0, 196, 66, 228, 53, 179, 120, 9, 129, 203, 108, 234, 31, 65, 146, 181,
+            134, 52, 140, 72, 56, 29, 51, 221, 174, 217, 32, 236, 2, 153, 210, 18, 121, 188, 244,
+            106, 219, 99, 37, 185, 12, 127, 232, 138, 40, 1, 96, 155, 155, 145, 107, 71, 1,
         ];
         let secret_config = Config {
             min_signers: 2,

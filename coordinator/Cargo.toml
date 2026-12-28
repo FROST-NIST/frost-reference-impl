@@ -9,7 +9,6 @@ edition = "2021"
 async-trait = "0.1.83"
 eyre = "0.6.12"
 frost-core = { path = "../frost-core", features = ["serde"] }
-frost-ed25519 = { path = "../frost-ed25519", features = ["serde"] }
 frost-ed448 = { path = "../frost-ed448", features = ["serde"] }
 hex = { version = "0.4", features = ["serde"] }
 thiserror = "2.0"

@@ -1,6 +1,6 @@
 use std::collections::{BTreeMap, HashMap};
 
-use frost_ed25519 as frost;
+use frost_ed448 as frost;
 
 use frost::keys::IdentifierList;
 use frost::{aggregate, SigningPackage};

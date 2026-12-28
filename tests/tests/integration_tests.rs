@@ -5,7 +5,7 @@ use coordinator::comms::cli::CLIComms as CoordinatorCLIComms;
 use participant::args::Args as ParticipantArgs;
 use participant::comms::cli::CLIComms as ParticipantCLIComms;
 
-use frost_ed25519 as frost;
+use frost_ed448 as frost;
 
 use frost::keys::IdentifierList;
 use frost::Identifier;
@@ -47,7 +47,7 @@ async fn trusted_dealer_journey() {
 
     let dealer_input = "3\n5\n\n";
 
-    let dealer_config = trusted_dealer_input::<frost_ed25519::Ed25519Sha512>(
+    let dealer_config = trusted_dealer_input::<frost_ed448::Ed448Shake256>(
         &trusted_dealer::args::Args {
             cli: true,
             ..Default::default()
@@ -64,9 +64,9 @@ async fn trusted_dealer_journey() {
 
     let num_of_participants = 3;
 
-    let id_input_1 = "0100000000000000000000000000000000000000000000000000000000000000";
-    let id_input_2 = "0200000000000000000000000000000000000000000000000000000000000000";
-    let id_input_3 = "0300000000000000000000000000000000000000000000000000000000000000";
+    let id_input_1 = "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+    let id_input_2 = "020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+    let id_input_3 = "030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
 
     let participant_id_1 = Identifier::try_from(1).unwrap();
     let participant_id_2 = Identifier::try_from(2).unwrap();
@@ -91,7 +91,7 @@ async fn trusted_dealer_journey() {
 
         let round_1_input = format!(
             "{}\n",
-            &serde_json::to_string(&key_packages[&participant_identifier]).unwrap()
+            serde_json::to_string(&key_packages[&participant_identifier]).unwrap()
         );
         let round_1_config =
             participant_input_round_1(&participant_args, &mut round_1_input.as_bytes(), &mut buf)

@@ -64,17 +64,17 @@ pub fn print_participants<C: Ciphersuite>(
 mod tests {
     use std::collections::BTreeMap;
 
-    use frost_ed25519::{
+    use frost_ed448::{
         keys::{PublicKeyPackage, VerifyingShare},
         Error, Identifier, VerifyingKey,
     };
 
     use crate::comms::cli::validate;
 
-    const PUBLIC_KEY_1: &str = "fc2c9b8e335c132d9ebe0403c9317aac480bbbf8cbdb1bc3730bb68eb60dadf9";
-    const PUBLIC_KEY_2: &str = "2cff4148a2f965801fb1f25f1d2a4e5df2f75b3a57cd06f30471c2c774419a41";
+    const PUBLIC_KEY_1: &str = "9964b100d5c11d88b600a16a450bf62fad8899e650163c736988d9b101506e142ef47b5b63c75ebaa5bc08a56db3619547d7badf80cdbdfe00";
+    const PUBLIC_KEY_2: &str = "a0bbc7026001a2a0c203f4685bf1cf2999c268ac6da7685a31ebe677161e27d16eea90fe37eb282b1c4daba2932e640f6441ce43a5b66cea80";
     const GROUP_PUBLIC_KEY: &str =
-        "15d21ccd7ee42959562fc8aa63224c8851fb3ec85a3faf66040d380fb9738673";
+        "56795022d5b51d375f2bb71d23ea9a900527e0ad9bc202d2debf48562ce35c1c80aef36fad9d1facd0c44c9b3e7b6e98e4e0fa4c710ba6a380";
 
     fn build_pub_key_package() -> PublicKeyPackage {
         let id_1 = Identifier::try_from(1).unwrap();

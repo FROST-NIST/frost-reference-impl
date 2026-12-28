@@ -62,7 +62,7 @@ fn print_signature<C: Ciphersuite + 'static>(
         )?;
     } else {
         fs::write(&args.signature, group_signature.serialize()?)?;
-        eprintln!("Raw signature written to {}", &args.signature);
+        eprintln!("Raw signature written to {}", args.signature);
     };
     Ok(())
 }
