@@ -27,62 +27,62 @@ pub fn get_helpers() -> Helpers {
     // values
 
     let participant_id_1 =
-        "0100000000000000000000000000000000000000000000000000000000000000".to_string();
+        "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000".to_string();
     let participant_id_2 =
-        "0200000000000000000000000000000000000000000000000000000000000000".to_string();
+        "020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000".to_string();
     let participant_id_3 =
-        "0300000000000000000000000000000000000000000000000000000000000000".to_string();
+        "030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000".to_string();
     let public_key_1 =
-        "d4a06421802d96e04b0ac84f73d30ac97c9e57e95a46ca689f2045e76e2354a0".to_string();
+        "9964b100d5c11d88b600a16a450bf62fad8899e650163c736988d9b101506e142ef47b5b63c75ebaa5bc08a56db3619547d7badf80cdbdfe00".to_string();
     let public_key_2 =
-        "dedbd6791a9656967ce48c8e952a7bf341a21d9181853a34b7f67a707edc0675".to_string();
+        "a0bbc7026001a2a0c203f4685bf1cf2999c268ac6da7685a31ebe677161e27d16eea90fe37eb282b1c4daba2932e640f6441ce43a5b66cea80".to_string();
     let public_key_3 =
-        "adc4d81882fc4e6c0d82accd6ae9b701aae88edafbe1376673a616ba456b37ce".to_string();
+        "a79f88ae804f391cde3fd8199ca90ed57b93a096c1b410e6db6ec1d2c7530faa7e9934d6a0cd741cb6cf4474bf783caaefaf2ba6aeec0a8b80".to_string();
     let verifying_key =
-        "892508e904eb45ac8e1b4348d6eeb94ac0d3e6b3fe6f9f06a7e1b10979d378ee".to_string();
+        "56795022d5b51d375f2bb71d23ea9a900527e0ad9bc202d2debf48562ce35c1c80aef36fad9d1facd0c44c9b3e7b6e98e4e0fa4c710ba6a380".to_string();
 
     let hiding_commitment_1 =
-        "4a413c35349ebb5cc2b931270c5886df98b6e1e621bd364648b99e3cf7f02bbf".to_string();
+        "27c3f60b3185eef3ce7fea10a7579dbd01977dcf3c66b6a8c65cdae4ff6ee61700e4191ec129be99e1e9ffe3c45d3b2143bb25a384b3334580".to_string();
     let hiding_commitment_3 =
-        "50de72191c1d6473954113df25bd05fa4915c01813a70cf1e93db5f75e49e949".to_string();
+        "a30252c14c546c959cfba6c0242998ed86ea22f28a0846087636cf736a681e2cdb0e03247a43ac34af74ba9ab85b6eef5992325afa38bbb500".to_string();
     let binding_commitment_1 =
-        "fa99e65abd54bf22a005109591a1a8cf060cdb80155a408b005c5187697d8a4b".to_string();
+        "8f20592fe2954f67a1379c65c99ea71fbdfea57226cd49c349a20f71f0c1d35598fc8732512d0196588b6399163af4ed5443230a25ea446e00".to_string();
     let binding_commitment_3 =
-        "ddec2b43bc985d653229ce7bfa829a157c33baad284e2c35eafd8c3886d18a8b".to_string();
+        "5450ef3a51548903767f638ca861d66318064c82958ded3f394293c76de2d196eb44048abc1be25d2a65bbdc086449bd511adfd4223f3b8500".to_string();
 
     let signature_share_1 =
-        "a06a646f08efe0347720b18a69f25e2ec3b4176dd86e310e1f559016a18bd903".to_string();
+        "9439c32fe97bcdb4c8a33f45a5c6d03b931b7f50dc6bc8122f5872c0e0488e453de2419e7074c54b013560c747e421a6f018ce64f68ba20c00".to_string();
     let signature_share_3 =
-        "6fc5bfee50b5784c0b62a1b24bc244bcd46a23fafc61c6f011b7f55044408f08".to_string();
+        "71c5281cc0bb1ce1e0803209728cf0ec2669655579a9bf21cb50fa98bf3caf167eea83fc080858ddf67085b8a597871c2c21eb101793973100".to_string();
 
     let message = "74657374".to_string();
 
-    let group_signature = "b606aef4e7530e01a1261e2d2f8c2773ab449f32206d47fc0c7c8cf968f97e610f30245e59a459818282523db5b4a3ea971f3b67d5d0f7fe300c8667e5cb680c".to_string();
+    let group_signature = "8ae5af1cbd9c52e15a566bbb76c9b3ec2727fb907b9737433c40858ec958029ebbfda9b2cfc2b204aa49d209e81f67bb6ac61fb70ef529fe8005ffeb4ba937ea95a924724e1753c128ba84e4a555158834faa86c59a0853d5cbbccc59a797c1d29f8a5e57fed7ba9c21c3ab9750d1f3a3e00".to_string();
 
     // messages
 
-    let signing_share = "89e9c106192578f94d74c546f0cbb3515e8d87cc6d14558ada1930d50fae3209";
+    let signing_share = "c3895acfab2b5833bb3eec609796c76ed0a6675d1e7464cfa3eb9fbf344a9750db5926700086daa70f634b07bd2d22d7313e7025d0d0481400";
     let commitments = [
-        "892508e904eb45ac8e1b4348d6eeb94ac0d3e6b3fe6f9f06a7e1b10979d378ee",
-        "33f846d72143920fc7b106924ea021cca8ee33af99847b03de57367ad12182ad",
+        "56795022d5b51d375f2bb71d23ea9a900527e0ad9bc202d2debf48562ce35c1c80aef36fad9d1facd0c44c9b3e7b6e98e4e0fa4c710ba6a380",
+        "2442249dd72ba1d8075d21cd22b3ef5bde0101c60b0c39279938323c72ef7bad0ca9e134436d8ffb4a8432dcf84e14b0864eeae07d141cdd80",
     ];
 
     // JSON
 
-    let commitments_from_part_1 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"identifier\":\"{}\",\"signing_share\":\"{}\",\"commitment\":[\"{}\",\"{}\"]}}", participant_id_1, signing_share, commitments[0], commitments[1]);
+    let commitments_from_part_1 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"identifier\":\"{}\",\"signing_share\":\"{}\",\"commitment\":[\"{}\",\"{}\"]}}", participant_id_1, signing_share, commitments[0], commitments[1]);
 
-    let commitments_from_part_3 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"identifier\":\"{}\",\"signing_share\":\"{}\",\"commitment\":[\"{}\",\"{}\"]}}", participant_id_3, signing_share, commitments[0], commitments[1]);
+    let commitments_from_part_3 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"identifier\":\"{}\",\"signing_share\":\"{}\",\"commitment\":[\"{}\",\"{}\"]}}", participant_id_3, signing_share, commitments[0], commitments[1]);
 
-    let signing_package_helper = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"signing_commitments\":{{\"{}\":{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"hiding\":\"{}\",\"binding\":\"{}\"}},\"{}\":{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"hiding\":\"{}\",\"binding\":\"{}\"}}}},\"message\":\"{}\"}}", participant_id_1, hiding_commitment_1, binding_commitment_1, participant_id_3, hiding_commitment_3, binding_commitment_3, message);
+    let signing_package_helper = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"signing_commitments\":{{\"{}\":{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"hiding\":\"{}\",\"binding\":\"{}\"}},\"{}\":{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"hiding\":\"{}\",\"binding\":\"{}\"}}}},\"message\":\"{}\"}}", participant_id_1, hiding_commitment_1, binding_commitment_1, participant_id_3, hiding_commitment_3, binding_commitment_3, message);
 
-    let signature_1 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"share\":\"{}\"}}", signature_share_1);
-    let signature_3 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"share\":\"{}\"}}", signature_share_3);
+    let signature_1 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"share\":\"{}\"}}", signature_share_1);
+    let signature_3 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"share\":\"{}\"}}", signature_share_3);
 
-    let pub_key_package = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"verifying_shares\":{{\"{}\":\"{}\",\"{}\":\"{}\",\"{}\":\"{}\"}},\"verifying_key\":\"{}\"}}", participant_id_1, public_key_1, participant_id_2, public_key_2, participant_id_3, public_key_3, verifying_key).to_string();
+    let pub_key_package = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"verifying_shares\":{{\"{}\":\"{}\",\"{}\":\"{}\",\"{}\":\"{}\"}},\"verifying_key\":\"{}\"}}", participant_id_1, public_key_1, participant_id_2, public_key_2, participant_id_3, public_key_3, verifying_key).to_string();
 
-    let commitments_input_1 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"hiding\":\"{}\", \"binding\":\"{}\"}}", hiding_commitment_1, binding_commitment_1);
+    let commitments_input_1 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"hiding\":\"{}\", \"binding\":\"{}\"}}", hiding_commitment_1, binding_commitment_1);
 
-    let commitments_input_3 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"hiding\":\"{}\", \"binding\":\"{}\"}}", hiding_commitment_3, binding_commitment_3);
+    let commitments_input_3 = format!("{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"hiding\":\"{}\", \"binding\":\"{}\"}}", hiding_commitment_3, binding_commitment_3);
 
     Helpers {
         participant_id_1,

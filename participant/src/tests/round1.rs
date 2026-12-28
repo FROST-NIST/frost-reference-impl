@@ -2,7 +2,7 @@
 
 use std::io::BufWriter;
 
-use frost_ed25519 as frost;
+use frost_ed448 as frost;
 
 use frost::Identifier;
 use frost::{
@@ -16,10 +16,10 @@ use participant::{
 
 use rand::thread_rng;
 
-const PUBLIC_KEY: &str = "adf6ab1f882d04988eadfaa52fb175bf37b6247785d7380fde3fb9d68032470d";
-const GROUP_PUBLIC_KEY: &str = "087e22f970daf6ac5b07b55bd7fc0af6dea199ab847dc34fc92a6f8641a1bb8e";
-const SIGNING_SHARE: &str = "ceed7dd148a1a1ec2e65b50ecab6a7c453ccbd38c397c3506a540b7cf0dd9104";
-const SECRET_SHARE_JSON: &str = r#"{"header":{"version":0,"ciphersuite":"FROST-ED25519-SHA512-v1"},"identifier":"0100000000000000000000000000000000000000000000000000000000000000","signing_share":"ceed7dd148a1a1ec2e65b50ecab6a7c453ccbd38c397c3506a540b7cf0dd9104","commitment":["087e22f970daf6ac5b07b55bd7fc0af6dea199ab847dc34fc92a6f8641a1bb8e","926d5910e146dccb9148ca39dc7607f4f7123ff1c0ffaf109add1d165c568bf2", "291bb78d7e4ef124f5aa6a36cbcf8c276e70fbb4e208212e916d762fc42c1bbc"]}"#;
+const PUBLIC_KEY: &str = "067ad5c44f181565a4d7afa6cc9c0c3c9c672e6503de89b5b9ba756b8048a9148edd64c35540e54a721bc7a355b8c3b8c0198366040eea3e80";
+const GROUP_PUBLIC_KEY: &str = "dc4c40d7d6957b571d5529a2ee4fb9911962c252f8df19059bf4ad391dcc6f7dc50280f206ddd985472d91d81ed5336264b4ee92982b148880";
+const SIGNING_SHARE: &str = "82bab7ef88f3c59d0abaec8ec8f99226da7130952fed65f5fda4e9b9264039d12e7b1c0a0ce9dc4ce0bcff49128bf84e94dc0ca2f640dc2d00";
+const SECRET_SHARE_JSON: &str = r#"{"header":{"version":0,"ciphersuite":"FROST-ED448-SHAKE256-v1"},"identifier":"010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","signing_share":"82bab7ef88f3c59d0abaec8ec8f99226da7130952fed65f5fda4e9b9264039d12e7b1c0a0ce9dc4ce0bcff49128bf84e94dc0ca2f640dc2d00","commitment":["dc4c40d7d6957b571d5529a2ee4fb9911962c252f8df19059bf4ad391dcc6f7dc50280f206ddd985472d91d81ed5336264b4ee92982b148880","e590f60bca1a41b2c53fbf8a59db3dbeebb87d15b587e7d0de65f9459c6c5df7abd8731ed5b2920279e76dba568967807509fea971712e6180", "d7651b8a3eb3d8e26d891519a868fdfebfc792619472fdd32afd7573acfb85dc2300d1a9bc9b011b8a55787ee1eabccbef4ae769de2cf00700"]}"#;
 
 async fn build_key_package() -> KeyPackage {
     KeyPackage::new(
@@ -39,7 +39,7 @@ async fn check_valid_round_1_inputs() {
 
     let mut buf = BufWriter::new(Vec::new());
     let args = Args {
-        ciphersuite: "ed25519".to_string(),
+        ciphersuite: "ed448".to_string(),
         cli: true,
         key_package: "-".to_string(),
         ip: "0.0.0.0".to_string(),
@@ -60,11 +60,11 @@ async fn check_0_input_for_identifier() {
     let mut buf = BufWriter::new(Vec::new());
     let args = Args::default();
 
-    let input = r#"{"identifier":"0000000000000000000000000000000000000000000000000000000000000000","value":"ceed7dd148a1a1ec2e65b50ecab6a7c453ccbd38c397c3506a540b7cf0dd9104","commitment":["087e22f970daf6ac5b07b55bd7fc0af6dea199ab847dc34fc92a6f8641a1bb8e","291bb78d7e4ef124f5aa6a36cbcf8c276e70fbb4e208212e916d762fc42c1bbc"],"ciphersuite":"FROST(Ed25519, SHA-512)"}"#;
+    let input = r#"{"identifier":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","value":"82bab7ef88f3c59d0abaec8ec8f99226da7130952fed65f5fda4e9b9264039d12e7b1c0a0ce9dc4ce0bcff49128bf84e94dc0ca2f640dc2d00","commitment":["dc4c40d7d6957b571d5529a2ee4fb9911962c252f8df19059bf4ad391dcc6f7dc50280f206ddd985472d91d81ed5336264b4ee92982b148880","d7651b8a3eb3d8e26d891519a868fdfebfc792619472fdd32afd7573acfb85dc2300d1a9bc9b011b8a55787ee1eabccbef4ae769de2cf00700"],"ciphersuite":"FROST-ED448-SHAKE256-v1"}"#;
     let mut invalid_input = input.as_bytes();
 
     let expected =
-        request_inputs::<frost_ed25519::Ed25519Sha512>(&args, &mut invalid_input, &mut buf)
+        request_inputs::<frost_ed448::Ed448Shake256>(&args, &mut invalid_input, &mut buf)
             .await
             .unwrap_err();
 
@@ -79,12 +79,12 @@ async fn check_invalid_length_signing_share() {
     let mut buf = BufWriter::new(Vec::new());
     let args = Args::default();
 
-    let input = r#"{"identifier":"0100000000000000000000000000000000000000000000000000000000000000","value":"ed7dd148a1a1ec2e65b50ecab6a7c453ccbd38c397c3506a540b7cf0dd9104","commitment":["087e22f970daf6ac5b07b55bd7fc0af6dea199ab847dc34fc92a6f8641a1bb8e","291bb78d7e4ef124f5aa6a36cbcf8c276e70fbb4e208212e916d762fc42c1bbc"],"ciphersuite":"FROST(Ed25519, SHA-512)"}"#;
+    let input = r#"{"identifier":"010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","value":"bab7ef88f3c59d0abaec8ec8f99226da7130952fed65f5fda4e9b9264039d12e7b1c0a0ce9dc4ce0bcff49128bf84e94dc0ca2f640dc2d00","commitment":["dc4c40d7d6957b571d5529a2ee4fb9911962c252f8df19059bf4ad391dcc6f7dc50280f206ddd985472d91d81ed5336264b4ee92982b148880","d7651b8a3eb3d8e26d891519a868fdfebfc792619472fdd32afd7573acfb85dc2300d1a9bc9b011b8a55787ee1eabccbef4ae769de2cf00700"],"ciphersuite":"FROST-ED448-SHAKE256-v1"}"#;
 
     let mut invalid_input = input.as_bytes();
 
     let expected =
-        request_inputs::<frost_ed25519::Ed25519Sha512>(&args, &mut invalid_input, &mut buf)
+        request_inputs::<frost_ed448::Ed448Shake256>(&args, &mut invalid_input, &mut buf)
             .await
             .unwrap_err();
 
@@ -96,17 +96,16 @@ async fn check_invalid_length_signing_share() {
 
 #[tokio::test]
 async fn check_invalid_round_1_inputs() {
-    let input = r#"{"header":{"version":0,"ciphersuite":"FROST-ED25519-SHA512-v1"},"signing_share":"ceed7dd148a1a1ec2e65b50ecab6a7c453ccbd38c397c3506a540b7cf0dd9104","commitment":["087e22f970daf6ac5b07b55bd7fc0af6dea199ab847dc34fc92a6f8641a1bb8e","926d5910e146dccb9148ca39dc7607f4f7123ff1c0ffaf109add1d165c568bf2", "291bb78d7e4ef124f5aa6a36cbcf8c276e70fbb4e208212e916d762fc42c1bbc"]}"#;
+    let input = r#"{"header":{"version":0,"ciphersuite":"FROST-ED448-SHAKE256-v1"},"signing_share":"82bab7ef88f3c59d0abaec8ec8f99226da7130952fed65f5fda4e9b9264039d12e7b1c0a0ce9dc4ce0bcff49128bf84e94dc0ca2f640dc2d00","commitment":["dc4c40d7d6957b571d5529a2ee4fb9911962c252f8df19059bf4ad391dcc6f7dc50280f206ddd985472d91d81ed5336264b4ee92982b148880","e590f60bca1a41b2c53fbf8a59db3dbeebb87d15b587e7d0de65f9459c6c5df7abd8731ed5b2920279e76dba568967807509fea971712e6180", "d7651b8a3eb3d8e26d891519a868fdfebfc792619472fdd32afd7573acfb85dc2300d1a9bc9b011b8a55787ee1eabccbef4ae769de2cf00700"]}"#;
 
     let mut buf = BufWriter::new(Vec::new());
     let args = Args::default();
 
     let mut valid_input = input.as_bytes();
 
-    let expected =
-        request_inputs::<frost_ed25519::Ed25519Sha512>(&args, &mut valid_input, &mut buf)
-            .await
-            .unwrap_err();
+    let expected = request_inputs::<frost_ed448::Ed448Shake256>(&args, &mut valid_input, &mut buf)
+        .await
+        .unwrap_err();
     assert_eq!(
         *expected.downcast::<Error>().unwrap(),
         Error::InvalidSecretShare
@@ -119,12 +118,12 @@ async fn check_invalid_length_vss_commitment() {
     let mut buf = BufWriter::new(Vec::new());
     let args = Args::default();
 
-    let input = r#"{"identifier":"0100000000000000000000000000000000000000000000000000000000000000","value":"ceed7dd148a1a1ec2e65b50ecab6a7c453ccbd38c397c3506a540b7cf0dd9104","commitment":["7e22f970daf6ac5b07b55bd7fc0af6dea199ab847dc34fc92a6f8641a1bb8e","291bb78d7e4ef124f5aa6a36cbcf8c276e70fbb4e208212e916d762fc42c1bbc"],"ciphersuite":"FROST(Ed25519, SHA-512)"}"#;
+    let input = r#"{"identifier":"010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","value":"82bab7ef88f3c59d0abaec8ec8f99226da7130952fed65f5fda4e9b9264039d12e7b1c0a0ce9dc4ce0bcff49128bf84e94dc0ca2f640dc2d00","commitment":["4c40d7d6957b571d5529a2ee4fb9911962c252f8df19059bf4ad391dcc6f7dc50280f206ddd985472d91d81ed5336264b4ee92982b148880","d7651b8a3eb3d8e26d891519a868fdfebfc792619472fdd32afd7573acfb85dc2300d1a9bc9b011b8a55787ee1eabccbef4ae769de2cf00700"],"ciphersuite":"FROST-ED448-SHAKE256-v1"}"#;
 
     let mut invalid_input = input.as_bytes();
 
     let expected =
-        request_inputs::<frost_ed25519::Ed25519Sha512>(&args, &mut invalid_input, &mut buf);
+        request_inputs::<frost_ed448::Ed448Shake256>(&args, &mut invalid_input, &mut buf);
     assert!(expected.await.is_err())
 }
 
@@ -140,7 +139,7 @@ async fn check_print_values() {
 
     let out = String::from_utf8(buf.into_inner().unwrap()).unwrap();
 
-    let log = format!("=== Round 1 ===\nSigningNonces were generated and stored in memory\nSigningCommitments:\n{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED25519-SHA512-v1\"}},\"hiding\":\"{}\",\"binding\":\"{}\"}}\n=== Round 1 Completed ===\nPlease send your SigningCommitments to the coordinator\n", &hex::encode(commitments.hiding().serialize().unwrap()), &hex::encode(commitments.binding().serialize().unwrap()));
+    let log = format!("=== Round 1 ===\nSigningNonces were generated and stored in memory\nSigningCommitments:\n{{\"header\":{{\"version\":0,\"ciphersuite\":\"FROST-ED448-SHAKE256-v1\"}},\"hiding\":\"{}\",\"binding\":\"{}\"}}\n=== Round 1 Completed ===\nPlease send your SigningCommitments to the coordinator\n", hex::encode(commitments.hiding().serialize().unwrap()), hex::encode(commitments.binding().serialize().unwrap()));
 
     assert_eq!(out, log)
 }

@@ -5,7 +5,6 @@ edition = "2021"
 
 [dependencies]
 frost-core = { path = "../frost-core", features = ["serde"] }
-frost-ed25519 = { path = "../frost-ed25519", features = ["serde"] }
 frost-ed448 = { path = "../frost-ed448", features = ["serde"] }
 hex = "0.4"
 rand = "0.8"

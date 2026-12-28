@@ -5,8 +5,6 @@ This package contain the FROST reference implementation written in Rust.
 The implementation is contained in different crates, as follows:
 
 - `frost-core`: a generic implementation of FROST using a `Ciphersuite` trait.
-- `frost-ed25519`: Ed25519-compatible FROST `Ciphersuite` implementation.
-  Also re-exports the `frost-core` API without generics.
 - `frost-ed448`: Ed448-compatible FROST `Ciphersuite` implementation.
   Also re-exports the `frost-core` API without generics.
 
@@ -26,12 +24,9 @@ users.
 ## Known-Answer Tests
 
 The Known-Answer Tests (KATs) are contained in
-`frost-ed25519/tests/helpers/vectors.json` and
 `frost-ed448/tests/helpers/vectors.json`. They can be checked by running the
-`check_sign_with_test_vectors` test in each of the `frost-ed25519` and
-`frost-ed448` crates:
+`check_sign_with_test_vectors` test in the `frost-ed448` crate:
 
 ```
-cargo test -p frost-ed25519 --release --test integration_tests -- --exact check_sign_with_test_vectors
 cargo test -p frost-ed448 --release --test integration_tests -- --exact check_sign_with_test_vectors
 ```

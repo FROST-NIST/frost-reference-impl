@@ -30,7 +30,6 @@ fn read_line(mut reader: impl BufRead) -> Result<String, std::io::Error> {
 // is correct.
 #[test]
 fn check_dkg() {
-    check_dkg_for_ciphersuite::<frost_ed25519::Ed25519Sha512>();
     check_dkg_for_ciphersuite::<frost_ed448::Ed448Shake256>();
 }
 

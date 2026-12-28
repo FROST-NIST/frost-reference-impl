@@ -7,7 +7,6 @@ edition = "2021"
 
 [dependencies]
 frost-core = { path = "../frost-core", features = ["serde"] }
-frost-ed25519 = { path = "../frost-ed25519", features = ["serde"] }
 frost-ed448 = { path = "../frost-ed448", features = ["serde"] }
 clap = { version = "4.5.21", features = ["derive"] }
 rand = "0.8"
